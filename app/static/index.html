@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoreo del Laboratorio de Cibernética Electrónica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== Inicio de sesión ===== -->
+  <main id="vista-login" class="login hidden">
+    <form id="form-login" class="login-card" autocomplete="on">
+      <h1>Laboratorio de Cibernética Electrónica</h1>
+      <p class="muted">Sistema inteligente de monitoreo · ULSA</p>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" autocomplete="username" required maxlength="50">
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+      <button type="submit" class="btn primario">Entrar</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- ===== Dashboard ===== -->
+  <div id="vista-dashboard" class="hidden">
+    <header class="topbar">
+      <div>
+        <h1>Laboratorio de Cibernética Electrónica</h1>
+        <p class="muted" id="subtitulo">Datos simulados · hora de Managua</p>
+      </div>
+      <div class="topbar-der">
+        <span id="indicador" class="chip">Conectando…</span>
+        <span id="quien" class="muted"></span>
+        <button id="btn-salir" class="btn">Salir</button>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Estado actual">
+      <article class="kpi" id="kpi-temperatura"><h2>Temperatura</h2><p class="valor" data-v>—</p><p class="rango muted" data-r></p><span class="chip" data-e></span></article>
+      <article class="kpi" id="kpi-humedad"><h2>Humedad relativa</h2><p class="valor" data-v>—</p><p class="rango muted" data-r></p><span class="chip" data-e></span></article>
+      <article class="kpi" id="kpi-ocupacion"><h2>Ocupación</h2><p class="valor" data-v>—</p><p class="rango muted" data-r></p><span class="chip" data-e></span></article>
+      <article class="kpi" id="kpi-consumo"><h2>Consumo eléctrico</h2><p class="valor" data-v>—</p><p class="rango muted" data-r></p><span class="chip" data-e></span></article>
+    </section>
+
+    <section class="barra">
+      <label for="rango">Período</label>
+      <select id="rango">
+        <option value="6">Últimas 6 horas</option>
+        <option value="24" selected>Últimas 24 horas</option>
+        <option value="168">Últimos 7 días</option>
+      </select>
+      <button id="btn-csv" class="btn hidden">Exportar CSV</button>
+      <span class="muted" id="actualizado"></span>
+    </section>
+
+    <section class="graficas">
+      <article class="panel" id="g-temperatura"><h2>Temperatura (°C)</h2><div class="chart"></div><p class="stats muted"></p></article>
+      <article class="panel" id="g-humedad"><h2>Humedad relativa (%)</h2><div class="chart"></div><p class="stats muted"></p></article>
+      <article class="panel" id="g-ocupacion"><h2>Puestos ocupados</h2><div class="chart"></div><p class="stats muted"></p></article>
+      <article class="panel" id="g-consumo"><h2>Consumo total (W)</h2><div class="chart"></div><p class="stats muted"></p></article>
+    </section>
+
+    <section class="dos-col">
+      <article class="panel">
+        <h2>Puestos de trabajo</h2>
+        <table class="tabla" id="tabla-puestos">
+          <thead><tr><th>Puesto</th><th>Estado</th><th>Consumo</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </article>
+      <article class="panel">
+        <div class="panel-cab">
+          <h2>Alertas</h2>
+          <label class="muted"><input type="checkbox" id="chk-historial"> Ver historial</label>
+        </div>
+        <ul id="lista-alertas" class="alertas"></ul>
+        <p id="sin-alertas" class="muted hidden">No hay alertas abiertas.</p>
+      </article>
+    </section>
+
+    <section class="panel hidden" id="panel-admin">
+      <h2>Administración</h2>
+      <p class="muted" id="metricas">Latencia de ingesta: sin datos todavía.</p>
+      <button id="btn-respaldo" class="btn hidden">Crear respaldo ahora</button>
+      <span id="msg-respaldo" class="muted"></span>
+    </section>
+
+    <footer class="pie muted">Prototipo académico · datos sintéticos documentados · sin datos personales (la ocupación es solo libre/ocupado).</footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

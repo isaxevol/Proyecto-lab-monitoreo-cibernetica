@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/labmonitor
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 50 items
+
+tests/test_alertas.py::test_temperatura_fuera_de_rango_alta_y_baja PASSED
+tests/test_alertas.py::test_limites_exactos_no_alertan PASSED           
+tests/test_alertas.py::test_temperatura_baja PASSED                     
+tests/test_alertas.py::test_humedad_fuera_de_rango PASSED               
+tests/test_alertas.py::test_ocupacion_fuera_de_horario PASSED           
+tests/test_alertas.py::test_ocupacion_en_domingo_es_fuera_de_horario PASSED
+tests/test_alertas.py::test_ocupacion_en_horario_no_alerta_y_libre_fuera_de_horario_tampoco PASSED
+tests/test_alertas.py::test_consumo_sobre_umbral PASSED                 
+tests/test_alertas.py::test_reconocer_alerta_requiere_operador PASSED   
+tests/test_alertas.py::test_sin_datos_watchdog PASSED                   
+tests/test_alertas.py::test_anomalia_de_consumo_con_linea_base PASSED   
+tests/test_alertas.py::test_anomalia_no_opina_sin_linea_base PASSED     
+tests/test_consultas.py::test_estado_actual_totales_del_laboratorio PASSED
+tests/test_consultas.py::test_estado_sin_datos_no_inventa_valores PASSED
+tests/test_consultas.py::test_resumen_maximo_minimo_promedio_y_tendencia PASSED
+tests/test_consultas.py::test_tendencia_estable_y_bajando PASSED        
+tests/test_consultas.py::test_tendencia_bajando PASSED                  
+tests/test_consultas.py::test_serie_consumo_suma_los_puestos PASSED     
+tests/test_consultas.py::test_serie_temperatura_promedia PASSED         
+tests/test_consultas.py::test_historico_filtra_por_variable_y_puesto PASSED
+tests/test_consultas.py::test_consulta_por_rango_de_fechas PASSED       
+tests/test_consultas.py::test_parametros_invalidos_dan_400_no_500 PASSED
+tests/test_consultas.py::test_exportar_csv_contenido PASSED             
+tests/test_extremo_a_extremo.py::test_historico_sintetico_cumple_el_alcance_minimo PASSED
+tests/test_extremo_a_extremo.py::test_flujo_en_vivo_con_fallas_inyectadas PASSED
+tests/test_extremo_a_extremo.py::test_sensor_silenciado_no_envia_su_serie PASSED
+tests/test_extremo_a_extremo.py::test_buffer_local_si_la_api_esta_caida_y_reenvio_al_volver PASSED
+tests/test_extremo_a_extremo.py::test_peticiones_simultaneas_no_rompen_la_base PASSED
+tests/test_seguridad.py::test_sin_token_no_hay_acceso PASSED            
+tests/test_seguridad.py::test_token_falso_o_vencido PASSED              
+tests/test_seguridad.py::test_matriz_de_permisos PASSED                 
+tests/test_seguridad.py::test_contrasena_mala_y_bloqueo_por_intentos PASSED
+tests/test_seguridad.py::test_usuario_inexistente_mismo_mensaje PASSED  
+tests/test_seguridad.py::test_contrasenas_no_se_guardan_en_claro PASSED 
+tests/test_seguridad.py::test_tokens_se_guardan_con_hash PASSED         
+tests/test_seguridad.py::test_inyeccion_sql_en_parametros_no_funciona PASSED
+tests/test_seguridad.py::test_cabeceras_de_seguridad PASSED             
+tests/test_seguridad.py::test_bitacora_registra_accesos_y_acciones PASSED
+tests/test_seguridad.py::test_respaldo_y_restauracion PASSED            
+tests/test_seguridad.py::test_respaldo_conserva_solo_los_ultimos PASSED 
+tests/test_seguridad.py::test_respaldo_danado_no_se_restaura PASSED     
+tests/test_validacion.py::test_aceptada_y_guardada_con_todos_los_campos PASSED
+tests/test_validacion.py::test_las_cuatro_variables_se_registran PASSED 
+tests/test_validacion.py::test_lecturas_invalidas_se_rechazan_con_motivo PASSED
+tests/test_validacion.py::test_un_error_no_arruina_el_resto_del_lote PASSED
+tests/test_validacion.py::test_duplicado_se_rechaza PASSED              
+tests/test_validacion.py::test_salto_brusco_se_marca_sospechosa_y_no_dispara_umbral PASSED
+tests/test_validacion.py::test_cambio_de_nivel_sostenido_se_confirma_y_cierra_la_alerta PASSED
+tests/test_validacion.py::test_cambio_gradual_no_es_sospechoso PASSED   
+tests/test_validacion.py::test_acepta_fecha_iso_con_z_y_epoch PASSED    
+
+============================= 50 passed in 11.48s ==============================
